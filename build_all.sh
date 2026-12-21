@@ -10,6 +10,7 @@ echo "OUTPUT_DIR = $OUTPUT_DIR"
 
 ./build_ios.sh --no-interactive
 ./build_macos.sh --no-interactive
+./tests/test_macos_sigpipe.sh
 
 echo "create WebRTC.xcframework"
 rm -rf "$OUTPUT_DIR/WebRTC.xcframework"
