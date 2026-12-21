@@ -1,0 +1,19 @@
+--- webrtc/src/rtc_base/physical_socket_server.cc
++++ webrtc/src/rtc_base/physical_socket_server.cc
+@@ -728,12 +728,10 @@ bool SocketDispatcher::Initialize() {
+   }
+ #endif
+
+-#if defined(WEBRTC_IOS)
+-  // iOS may kill sockets when the app is moved to the background
+-  // (specifically, if the app doesn't use the "voip" UIBackgroundMode). When
+-  // we attempt to write to such a socket, SIGPIPE will be raised, which by
+-  // default will terminate the process, which we don't want. By specifying
+-  // this socket option, SIGPIPE will be disabled for the socket.
++// WebRTC M112's BUILD.gn defines WEBRTC_MAC for both macOS and iOS.
++#if defined(WEBRTC_MAC)
++  // A VPN filter can close a socket during ICE checks. Let WebRTC handle
++  // EPIPE without sending SIGPIPE to the host application.
+   int value = 1;
+   if (::setsockopt(s_, SOL_SOCKET, SO_NOSIGPIPE, &value, sizeof(value)) != 0) {
+     RTC_DLOG(LS_ERROR) << "::setsockopt failed. errno: " << LAST_SYSTEM_ERROR;
